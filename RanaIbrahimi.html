@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edu School</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="fontawesome-free-7.0.1-web/css/all.min.css">
+
+<style>
+
+/* THEME */
+
+:root{
+--bg:#071c24;
+--text:#fff;
+--card:#0b2a34;
+--nav:#0b2c3d;
+--primary:#1fa9d6;
+--button:#f5a623;
+--overlay:rgba(3,25,40,0.75);
+}
+
+body.light{
+--bg:#f7f7f7;
+--text:#222;
+--card:#ffffff;
+--nav:#ffffff;
+--overlay:rgba(255,255,255,0.7);
+}
+
+/* GLOBAL */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+transition:.3s;
+}
+#btn{
+  transition: 2s;
+}
+#btn:hover{
+  background-color:#1fa9d6 ;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+transition:.3s;
+}
+
+.navbar.scrolled{
+background:var(--nav);
+box-shadow:0 5px 10px rgba(0,0,0,.2);
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+display:flex;
+gap:10px;
+align-items:center;
+}
+
+.logo i{
+color:#f5a623;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+color:var(--text);
+transition: all 1s;
+}
+
+.nav-icons{
+display:flex;
+gap:20px;
+font-size:18px;
+}
+
+.menu-toggle{
+display:none;
+cursor:pointer;
+}
+#home{
+  color: #f39c12;
+}
+.nav-links a:hover{
+  color: #f39c12;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+padding:0 80px;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:200%;
+height:100%;
+background:url("SCHOOL.jpg") center/cover no-repeat;
+animation:bgmove 30s linear infinite alternate;
+z-index:-2;
+}
+
+@keyframes bgmove{
+0%{transform:translateX(0)}
+100%{transform:translateX(-50%)}
+}
+
+.hero::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:var(--overlay);
+z-index:-1;
+}
+
+.hero-content{
+max-width:600px;
+}
+
+.hero h1{
+font-size:70px;
+line-height:1.1;
+}
+
+.hero h2{
+font-size:46px;
+font-weight:300;
+margin-top:10px;
+}
+
+.hero p{
+margin-top:20px;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+background:var(--button);
+padding:15px 30px;
+border-radius:30px;
+text-decoration:none;
+color:white;
+font-weight:600;
+}
+
+/* HERO IMAGE */
+
+.hero-image{
+position:absolute;
+right:120px;
+bottom:0;
+}
+
+.circle{
+width:420px;
+height:420px;
+background:var(--primary);
+border-radius:50%;
+position:absolute;
+right:-60px;
+bottom:0;
+}
+.circle2{
+     height:50px;
+     width: 150px;
+     background-color: #1fa9d6;
+     text-align: center;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     color: #fff;
+     border-radius: 40px;
+ }
+ .circle2::after {
+     content: "";
+     position: absolute;
+     top: 50px;
+     left: 20%;
+     margin-left: -10px;
+     border-width: 10px;
+     border-style: solid;
+     border-color: #1fa9d6 transparent transparent transparent;
+ }
+
+.hero-image img{
+width:350px;
+position:relative;
+}
+
+/* FEATURES */
+
+.features{
+padding:100px 0;
+text-align:center;
+}
+
+.features h2{
+font-size:40px;
+margin-bottom:50px;
+}
+
+.features-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+}
+
+.feature-card{
+background:var(--card);
+padding:40px 25px;
+border-radius:10px;
+}
+
+.feature-icon{
+font-size:25px;
+margin-bottom:20px;
+}
+
+/* ABOUT */
+.about{
+    position: relative;
+}
+.about{
+padding:80px 0;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:10px;
+}
+
+.checklist{
+margin:20px 0;
+}
+
+.checklist li{
+list-style:none;
+margin-bottom:10px;
+}
+
+.checklist i{
+color:#f5a623;
+margin-right:10px;
+}
+.number{
+    color: var(--text);
+    color: #fff;
+    position: absolute;
+    background:var(--bg);
+    color:var(--text);
+    border-radius: 12px;
+    padding: 25px;
+    left:500px;
+    bottom: 60px;
+   
+}
+.number h3{
+    transition: all 1s;
+}
+.number h3:hover{
+   color: #f5a623;
+}
+#phone{
+    color: #f5a623;
+}
+/*FONTCARD*/
+#fontcard1{
+    color: rgb(246, 90, 90);
+    background-color: rgba(255, 45, 45, 0.108);
+    padding: 10px;
+    border-radius: 30px;
+}
+#fontcard2{
+    color: rgb(27, 27, 244);
+    background-color: rgba(49, 39, 243, 0.085);
+    padding: 10px;
+    border-radius: 30px;
+}
+#fontcard3{
+    color: rgb(230, 244, 27);
+    background-color: rgba(232, 242, 35, 0.115);
+    padding: 10px;
+    border-radius: 30px;
+}
+#fontcard4{
+    color: rgb(67, 244, 27);
+    background-color: rgba(79, 237, 31, 0.09);
+    padding: 10px;
+    border-radius: 30px;
+}
+#featureh1,#featureh2,#featureh3,#featureh4{
+    transition:all .7s;
+}
+#featureh1:hover{
+    border: 1px solid rgb(246, 90, 90);
+}
+#featureh2:hover{
+    border: 1px solid rgb(27, 27, 244);
+}
+#featureh3:hover{
+    border: 1px solid rgb(230, 244, 27);
+}
+#featureh4:hover{
+    border: 1px solid rgb(67, 244, 27);
+}
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.features-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.about{
+grid-template-columns:1fr;
+}
+
+.hero-image{
+display:none;
+}
+.circle2{
+    display: none;
+}
+.number{
+    bottom: 400px;
+    left: 200px;
+}
+}
+
+@media(max-width:700px){
+
+.menu-toggle{
+display:block;
+}
+
+.nav-links{
+position:absolute;
+top:80px;
+left:0;
+width:100%;
+background:var(--nav);
+flex-direction:column;
+align-items:center;
+padding:30px;
+display:none;
+}
+
+.nav-links.active{
+display:flex;
+}
+
+.features-grid{
+grid-template-columns:1fr;
+}
+
+}
+/* COURSES SECTION */
+
+.courses{
+padding:100px 0;
+text-align:center;
+}
+
+.course-sub{
+font-size:12px;
+letter-spacing:2px;
+opacity:.7;
+}
+
+.courses h2{
+font-size:42px;
+margin:10px 0 50px;
+}
+
+/* GRID */
+.courses-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+/* CARD */
+.course-card{
+background:var(--card);
+border-radius:12px;
+overflow:hidden;
+transition:.3s;
+}
+
+/* IMAGE */
+.course-img{
+position:relative;
+overflow:hidden; 
+}
+
+.course-img img{
+width:100%;
+display:block;
+transition:transform .5s ease;
+}
+
+/* 🔥 HOVER ZOOM */
+.course-card:hover img{
+transform:scale(1.15);
+}
+
+/* TAGS */
+.tag{
+position:absolute;
+top:15px;
+left:15px;
+padding:6px 14px;
+border-radius:6px;
+font-size:12px;
+color:#fff;
+}
+
+.green{background:#2ecc71;}
+.orange{background:#f39c12;}
+.blue{background:#3498db;}
+
+/* CONTENT */
+.course-content{
+padding:20px;
+text-align:left;
+}
+
+.course-info{
+display:flex;
+justify-content:space-between;
+font-size:14px;
+margin-bottom:10px;
+}
+
+.course-info i{
+color:#f5a623;
+margin-right:5px;
+}
+
+.course-content h3{
+margin:10px 0;
+}
+
+.course-content p{
+font-size:14px;
+opacity:.7;
+margin-bottom:20px;
+}
+#book{
+  color: #1fa9d6;
+}
+/* FOOTER */
+.course-footer{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.course-footer a{
+text-decoration:none;
+color:var(--text);
+font-size:14px;
+transition: all 1s;
+}
+#know:hover{
+  color: #f39c12;
+}
+
+/* BUTTON */
+.browse-btn{
+margin-top:50px;
+background:var(--button);
+border:none;
+padding:15px 35px;
+border-radius:30px;
+color:#fff;
+font-weight:600;
+cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+.courses-grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:600px){
+.courses-grid{
+grid-template-columns:1fr;
+}
+}
+/* WHY CHOOSE US */
+
+.why{
+padding:100px 0;
+text-align:center;
+}
+
+.why-sub{
+font-size:12px;
+letter-spacing:2px;
+opacity:.7;
+}
+
+.why h2{
+font-size:40px;
+margin:10px 0 50px;
+}
+
+/* GRID */
+.why-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:30px;
+}
+
+/* CARD */
+.why-card{
+position:relative;
+border-radius:12px;
+overflow:hidden;
+cursor:pointer;
+}
+
+/* IMAGE */
+.why-card img{
+width:100%;
+height:260px;
+object-fit:cover;
+display:block;
+transition:transform .5s ease;
+}
+
+
+.why-card:hover img{
+transform:scale(1.12);
+}
+
+/* OVERLAY */
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.35);
+transition:.4s;
+z-index:1;
+}
+
+.why-card:hover .overlay{
+background:rgba(31,169,214,0.45);
+}
+
+/* TEXT */
+.why-card h3{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+color:#fff;
+font-size:22px;
+z-index:2;
+transition: 1s;
+}
+.why-card h3:hover{
+  color: #f39c12;
+}
+/* STATS */
+
+.stats{
+padding:100px 0;
+text-align:center;
+}
+
+.stats-sub{
+font-size:12px;
+letter-spacing:2px;
+opacity:.7;
+}
+
+.stats h2{
+font-size:40px;
+margin:10px 0 50px;
+}
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+}
+
+.stat-card{
+text-align:center;
+}
+
+.stat-card i{
+font-size:30px;
+margin-bottom:15px;
+}
+
+.stat-card h3{
+font-size:26px;
+margin-bottom:5px;
+}
+
+.stat-card p{
+font-size:14px;
+opacity:.7;
+}
+
+/* ICON COLORS */
+.pink{color:#e84393;}
+.green{color:#2ecc71;}
+.red{color:#e74c3c;}
+.blue{color:#3498db;}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.why-grid{
+grid-template-columns:1fr;
+}
+
+.stats-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:600px){
+
+.stats-grid{
+grid-template-columns:1fr;
+}
+
+}
+/* BLOG */
+
+.blog{
+padding:100px 0;
+text-align:center;
+}
+
+.blog-sub{
+font-size:12px;
+letter-spacing:2px;
+opacity:.7;
+}
+
+.blog h2{
+font-size:40px;
+margin:10px 0 50px;
+}
+
+/* GRID */
+.blog-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+/* CARD */
+.blog-card{
+background:var(--card);
+border-radius:12px;
+overflow:hidden;
+transition:.3s;
+}
+
+/* IMAGE */
+.blog-img{
+overflow:hidden;
+}
+
+.blog-img img{
+width:100%;
+height:220px;
+object-fit:cover;
+transition:transform .5s ease;
+}
+
+
+.blog-card:hover img{
+transform:scale(1.12);
+}
+
+/* CONTENT */
+.blog-content{
+padding:20px;
+text-align:left;
+}
+
+.blog-content h3{
+margin-bottom:10px;
+}
+
+.blog-content p{
+font-size:14px;
+opacity:.7;
+margin-bottom:20px;
+}
+
+/* META */
+.blog-meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:13px;
+}
+
+.author{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.author img{
+width:30px;
+height:30px;
+border-radius:50%;
+object-fit:cover;
+}
+
+/* ICON */
+.blog-meta i{
+color:#f5a623;
+margin-right:5px;
+}
+
+.blog-card:hover{
+transform:translateY(-5px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+.blog-grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:600px){
+.blog-grid{
+grid-template-columns:1fr;
+}
+}
+footer{
+  width: 100%;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1fa9d6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar" id="navbar">
+
+<div class="logo">
+<i class="fa-solid fa-graduation-cap"></i>
+Edu School
+</div>
+
+<ul class="nav-links" id="navLinks">
+<li><a id="home" href="#">Home</a></li>
+<li><a href="#">Courses</a></li>
+<li><a href="#">Pages</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+<div class="nav-icons">
+<i title="Search" class="fa-solid fa-magnifying-glass"></i>
+<i class="fa-solid fa-moon" id="themeToggle"></i>
+<i class="fa-solid fa-bars menu-toggle" id="menuToggle"></i>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Your Kids</h1>
+<h2>Deserve The Best Education</h2>
+
+<p>Active Learning, Expert Teachers & Safe Environment</p>
+
+<a href="#" id="btn" class="btn">Admission Now</a>
+
+</div>
+
+<div class="hero-image">
+<div class="circle"></div>
+<div class="circle2">Back to School</div>
+<img src="boy.png">
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features container">
+
+<h2>Achieve Your Goals With Edu School</h2>
+
+<div class="features-grid">
+
+<div id="featureh1" class="feature-card">
+<div class="feature-icon"><i id="fontcard1" class="fa-solid fa-users"></i></div>
+<h3>Expert Teachers</h3>
+<p>Professional teachers to guide your child.</p>
+</div>
+
+<div id="featureh2" class="feature-card">
+<div class="feature-icon"><i id="fontcard2" class="fa-solid fa-book-open"></i></div>
+<h3>Quality Education</h3>
+<p>Modern learning systems and courses.</p>
+</div>
+
+<div id="featureh3" class="feature-card">
+<div class="feature-icon"><i id="fontcard3" class="fa-solid fa-graduation-cap"></i></div>
+<h3>Life Time Support</h3>
+<p>Continuous learning opportunities.</p>
+</div>
+
+<div id="featureh4" class="feature-card">
+<div class="feature-icon"><i id="fontcard4" class="fa-solid fa-building-columns"></i></div>
+<h3>Best Scholarships</h3>
+<p>Scholarship programs available.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about container">
+
+<div>
+<img src="img1.jpg">
+</div>
+
+<div>
+
+<h2>We Are The Best Choice For Your Child</h2>
+
+<ul class="checklist">
+<li><i class="fa-solid fa-circle-check"></i> Special Education</li>
+<li><i class="fa-solid fa-circle-check"></i> 100K+ Online Courses</li>
+<li><i class="fa-solid fa-circle-check"></i> Traditional Academies</li>
+</ul>
+
+<a id="btn" class="btn">Apply Now</a>
+<br>
+<div class="number">
+    <h4>Get a Appointment Today</h4>
+    <p>Nemo enim ipsam oluptatem quia oluptas  <br>sit aspernatur aut odit aut fugit.</p>
+    <h3><i id="phone" class="fa-solid fa-phone"></i>1-800-654-3210</h3>
+</div>
+</div>
+
+</section>
+<section class="courses container">
+
+  <p class="course-sub">BEST COURSES</p>
+  <h2>Find The Right Course <br> For You</h2>
+
+  <div class="courses-grid">
+
+    <!-- CARD 1 -->
+    <div class="course-card">
+      <div class="course-img">
+        <img src="page3p1.jpg">
+        <span class="tag green">Art & Design</span>
+      </div>
+
+      <div class="course-content">
+        <div class="course-info">
+          <span><i id="book" class="fa-solid fa-book-open"></i> 43 Lesson</span>
+          <span><i class="fa-solid fa-star"></i> 4.5</span>
+        </div>
+
+        <h3>Educational Programs</h3>
+        <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+        <div class="course-footer">
+          <strong>$42.00</strong>
+          <a id="know" href="#">Know Details →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="course-card">
+      <div class="course-img">
+        <img src="page3p2.jpg">
+        <span class="tag orange">Meditation</span>
+      </div>
+
+      <div class="course-content">
+        <div class="course-info">
+          <span><i id="book" class="fa-solid fa-book-open"></i> 72 Lesson</span>
+          <span><i class="fa-solid fa-star"></i> 4.3</span>
+        </div>
+
+        <h3>Best Meditation Classes</h3>
+        <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+        <div class="course-footer">
+          <strong>$36.00</strong>
+          <a id="know" href="#">Know Details →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="course-card">
+      <div class="course-img">
+        <img src="page3p3.jpg">
+        <span class="tag blue">Games</span>
+      </div>
+
+      <div class="course-content">
+        <div class="course-info">
+          <span><i id="book" class="fa-solid fa-book-open"></i> 14 Lesson</span>
+          <span><i class="fa-solid fa-star"></i> 4.2</span>
+        </div>
+
+        <h3>Games Program in a Week</h3>
+        <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+        <div class="course-footer">
+          <strong>$30.00</strong>
+          <a id="know" href="#">Know Details →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <button id="btn" class="browse-btn">Browse more courses</button>
+
+</section>
+<!-- WHY CHOOSE US -->
+
+<section class="why container">
+
+  <p class="why-sub">WHY CHOOSE US</p>
+  <h2>Tools For Teachers And <br> Learners</h2>
+
+  <div class="why-grid">
+
+    <div class="why-card">
+      <img src="page4p1.webp">
+      <div class="overlay"></div>
+      <h3>Expert Teachers</h3>
+    </div>
+
+    <div class="why-card">
+      <img src="page4p2.jpg">
+      <div class="overlay"></div>
+      <h3>Safe Environment</h3>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats container">
+
+  <p class="stats-sub">OUR STATISTICS</p>
+  <h2>We are Proud to Share <br> with You</h2>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <i class="fa-solid fa-users pink"></i>
+      <h3>36,076</h3>
+      <p>Students Enrolled</p>
+    </div>
+
+    <div class="stat-card">
+      <i class="fa-solid fa-building green"></i>
+      <h3>786</h3>
+      <p>Our Branches</p>
+    </div>
+
+    <div class="stat-card">
+      <i class="fa-solid fa-book-open red"></i>
+      <h3>3,630</h3>
+      <p>Total Courses</p>
+    </div>
+
+    <div class="stat-card">
+      <i class="fa-solid fa-medal blue"></i>
+      <h3>6,300</h3>
+      <p>Awards Won</p>
+    </div>
+
+  </div>
+
+</section>
+<!-- BLOG -->
+
+<section class="blog container">
+
+  <p class="blog-sub">OUR NEWS</p>
+  <h2>Latest Blog Posts</h2>
+
+  <div class="blog-grid">
+
+    <!-- CARD 1 -->
+    <div class="blog-card">
+      <div class="blog-img">
+        <img src="blog1.jpg">
+      </div>
+
+      <div class="blog-content">
+        <h3>Education Programs...</h3>
+        <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, sunt inc officia deserunt.</p>
+
+        <div class="blog-meta">
+          <div class="author">
+            <img title="23k flowers" src="testi2.jpg">
+            <span>Ectey Cruis</span>
+          </div>
+          <span><i class="fa-solid fa-calendar"></i> Oct 06, 2021</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="blog-card">
+      <div class="blog-img">
+        <img src="blog2.jpg">
+      </div>
+
+      <div class="blog-content">
+        <h3>Games Programs...</h3>
+        <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, sunt inc officia deserunt.</p>
+
+        <div class="blog-meta">
+          <div class="author">
+            <img title="23k flowers" src="testi1.jpg">
+            <span>Molive Joe</span>
+          </div>
+          <span><i class="fa-solid fa-calendar"></i> Oct 10, 2021</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="blog-card">
+      <div class="blog-img">
+        <img src="blog3.jpg">
+      </div>
+
+      <div class="blog-content">
+        <h3>Articles Programs...</h3>
+        <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, sunt inc officia deserunt.</p>
+
+        <div class="blog-meta">
+          <div class="author">
+            <img title="23k flowers" src="testi3.jpg">
+            <span>Turne Leo</span>
+          </div>
+          <span><i class="fa-solid fa-calendar"></i> Oct 12, 2021</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<footer>
+  <h1><i>RANA IBRAHIMI</i></h1>
+</footer>
+<script>
+
+/* NAVBAR SCROLL */
+
+window.addEventListener("scroll",function(){
+
+const navbar=document.getElementById("navbar");
+
+if(window.scrollY>50){
+navbar.classList.add("scrolled");
+}else{
+navbar.classList.remove("scrolled");
+}
+
+});
+
+/* MOBILE MENU */
+
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+
+menuToggle.onclick=function(){
+navLinks.classList.toggle("active");
+};
+
+/* DARK / LIGHT MODE */
+
+const themeToggle=document.getElementById("themeToggle");
+
+themeToggle.onclick=function(){
+
+document.body.classList.toggle("light");
+
+if(document.body.classList.contains("light")){
+themeToggle.classList.replace("fa-moon","fa-sun");
+}else{
+themeToggle.classList.replace("fa-sun","fa-moon");
+}
+
+};
+
+</script>
+
+</body>
+</html>
